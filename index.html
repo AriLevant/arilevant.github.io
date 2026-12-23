@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alphamed Health — Official App Homepage</title>
+  <meta name="description" content="Alphamed Health by Shenzhen URION Technology Co., Ltd. Connect Bluetooth blood pressure monitors and smart wearables to track blood pressure, heart rate, blood oxygen, sleep, activity, and weight.">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #5a6678;
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --border: #e3e8f0;
+      --accent: #eef5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .notice {
+      background: var(--accent);
+      border: 1px solid #cfe2ff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .notice h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px 36px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="./">
+        <span class="badge">A</span>
+        <span>Alphamed Health</span>
+      </a>
+      <div class="nav-links">
+        <a href="./privacy.html">Privacy Policy / 隐私权政策</a>
+        <a href="./terms.html">Terms of Service / 服务条款</a>
+        <a href="./account-deletion.html">Account Deletion / 注销说明</a>
+        <button class="lang-btn" id="toggleLang" type="button">中文 / English</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="lang-en">
+      <div class="hero">
+        <h1>Alphamed Health</h1>
+        <p>
+          Developed and operated by <strong>Shenzhen URION Technology Co., Ltd.</strong>, Alphamed Health is a companion
+          mobile app for Bluetooth blood pressure monitors and smart health wearables. Sync measurements securely, review
+          daily/weekly/monthly/yearly trends, and share health summaries with trusted family members.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.urion.alphamedhealth" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6758136792" target="_blank" rel="noopener">App Store</a>
+          <a class="btn btn-outline" href="./privacy.html">Read Privacy Policy</a>
+          <a class="btn btn-outline" href="./terms.html">Terms of Service</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Bluetooth Health Devices</h2>
+          <p>Connect Alphamed Bluetooth blood pressure monitors and supported smartwatches to record blood pressure, heart rate, blood oxygen, sleep stages, weight, and exercise activity.</p>
+        </div>
+        <div class="card">
+          <h2>Trends, Export &amp; Family Care</h2>
+          <p>Review structured health charts across day, week, month, and year periods, export your own measurement reports, or grant read-only Care access to authorized family members.</p>
+        </div>
+        <div class="card">
+          <h2>Flexible Sign-In &amp; Privacy Control</h2>
+          <p>Sign in with email, Google Sign-In, Sign in with Apple, or try Guest Mode. Optional Apple Health (HealthKit) sync on iOS is controlled solely by your device permissions.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <h2>Google Sign-In &amp; Data Use Transparency</h2>
+        <p style="margin:0;">
+          When you choose <strong>Sign in with Google</strong>, Alphamed Health requests only basic identity scopes
+          (<code>openid</code>, <code>email</code>, and <code>profile</code>) to authenticate your account and associate
+          your login identity. We do not access your Gmail messages, Google Drive, Calendar, or Contacts. Full details are
+          published in our <a href="./privacy.html">Privacy Policy</a> and <a href="./account-deletion.html">Account &amp; Data Deletion Guide</a>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Developer &amp; Support Contact</h2>
+        <p>
+          Developer: Shenzhen URION Technology Co., Ltd. (深圳市优瑞恩科技有限公司)<br>
+          Support &amp; Privacy Email: <a href="mailto:ceshi@urionsz.com">ceshi@urionsz.com</a><br>
+          In-App Feedback: My &rarr; Feedback
+        </p>
+      </div>
+    </section>
+
+    <section id="lang-zh" class="hidden" lang="zh-Hans">
+      <div class="hero">
+        <h1>Alphamed Health（优瑞恩健康）</h1>
+        <p>
+          由<strong>深圳市优瑞恩科技有限公司</strong>开发与运营。Alphamed Health 用于连接蓝牙血压计与智能健康穿戴设备，
+          支持血压、心率、血氧、睡眠、体重与运动记录的同步查看、多周期统计分析及亲友关爱共享。
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.urion.alphamedhealth" target="_blank" rel="noopener">Google Play 下载</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6758136792" target="_blank" rel="noopener">App Store 下载</a>
+          <a class="btn btn-outline" href="./privacy.html#zh">查看隐私权政策</a>
+          <a class="btn btn-outline" href="./terms.html#zh">软件许可及服务条款</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>蓝牙健康设备连接</h2>
+          <p>支持连接蓝牙袖带血压计与智能健康手表，记录并统计血压、脉搏、心率、血氧、睡眠、体重与日常活动数据。</p>
+        </div>
+        <div class="card">
+          <h2>趋势分析、导出与亲友关爱</h2>
+          <p>支持日、周、月、年多周期趋势查看与本人记录导出；获得授权后可在「关爱」模块只读查看亲友每日健康数据。</p>
+        </div>
+        <div class="card">
+          <h2>多种登录方式与隐私控制</h2>
+          <p>支持邮箱、Google 登录、Apple 登录及游客模式；iOS 端可选同步至 Apple 健康（HealthKit），完全由系统权限控制。</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <h2>Google 登录与数据使用说明</h2>
+        <p style="margin:0;">
+          当您选择使用 <strong>Google 登录</strong> 时，Alphamed Health 仅请求基础身份权限（<code>openid</code>、<code>email</code>、<code>profile</code>）用于验证身份与关联账号，不会读取您的邮件、云盘、日历或通讯录。详见
+          <a href="./privacy.html#zh">法律声明及隐私权政策</a> 与 <a href="./account-deletion.html#zh">账号注销与数据删除说明</a>。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>开发者与联系方式</h2>
+        <p>
+          开发者/运营方：深圳市优瑞恩科技有限公司<br>
+          客服与隐私联络邮箱：<a href="mailto:ceshi@urionsz.com">ceshi@urionsz.com</a><br>
+          应用内反馈：我的 &rarr; 意见反馈
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2025–2026 Shenzhen URION Technology Co., Ltd. (深圳市优瑞恩科技有限公司)</div>
+    <div style="margin-top:8px;">
+      <a href="./privacy.html">Privacy Policy / 隐私权政策</a>
+      <a href="./terms.html">Terms of Service / 服务条款</a>
+      <a href="./account-deletion.html">Account Deletion / 注销说明</a>
+      <a href="mailto:ceshi@urionsz.com">ceshi@urionsz.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var en = document.getElementById('lang-en');
+      var zh = document.getElementById('lang-zh');
+      var btn = document.getElementById('toggleLang');
+      function show(lang) {
+        if (lang === 'zh') {
+          en.classList.add('hidden');
+          zh.classList.remove('hidden');
+          document.documentElement.lang = 'zh-Hans';
+        } else {
+          zh.classList.add('hidden');
+          en.classList.remove('hidden');
+          document.documentElement.lang = 'en';
+        }
+      }
+      if (window.location.hash === '#zh') show('zh');
+      btn.addEventListener('click', function () {
+        show(en.classList.contains('hidden') ? 'en' : 'zh');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -103,7 +103,7 @@
       <li><strong>Google Sign-In &amp; Apple Sign-In</strong>: When you sign in with Google or Apple, we use only the minimum authentication data provided by the identity provider (such as unique provider user ID, email address if provided, and basic profile name) solely to sign you in and link your account. We do not access your emails, cloud drive, contacts, or calendar. When an Apple-linked account is deleted, we submit an authorization revocation request to Apple as required.</li>
       <li><strong>Health &amp; Device Measurements</strong>: When you pair Bluetooth blood pressure monitors, smartwatches, or enter readings manually, we store device binding metadata and your measurements (blood pressure, pulse, heart rate, blood oxygen, sleep, weight, exercise) so you can sync across sessions, view historical trends, export your own reports, or share read-only data with friends you explicitly approve in Care.</li>
       <li><strong>Apple Health (HealthKit, iOS Optional)</strong>: If you explicitly grant HealthKit permission on iOS, Alphamed Health writes/reads supported health metrics (such as blood pressure) strictly for your personal health tracking. HealthKit data is never used for advertising, marketing, or data brokering.</li>
-      <li><strong>Guest Mode</strong>: Guest Mode creates a cloud guest session that stores device links and uploads measurements to our servers so you can sync and view them. Signing out of Guest Mode disables the guest session and unlinks devices; uninstalling the app or clearing app storage may also prevent access to guest records.</li>
+      <li><strong>Guest Mode</strong>: Guest Mode creates a cloud guest session that stores device links and uploads measurements to our servers so you can sync and view them. Signing out of Guest Mode unlinks all bound devices and permanently deletes the guest account together with its profile and cloud measurement records (they are not retained and cannot be recovered). Uninstalling the app or clearing app storage may also prevent access to an active guest session.</li>
       <li><strong>Security &amp; Diagnostic Logs</strong>: We record minimal technical logs (such as route templates, status codes, and anti-abuse rate-limit counters) to protect service stability and prevent unauthorized access.</li>
     </ul>
 
@@ -116,8 +116,9 @@
 
     <h3>3.4 Your Rights, Account Deletion &amp; Data Deletion</h3>
     <ul>
-      <li><strong>In-App Account Deletion (Registered Users)</strong>: Go to <strong>My &rarr; Settings &rarr; Delete Account</strong>. Account deletion permanently disables the account, unlinks bound devices, revokes third-party sign-in links (including Apple authorization revocation), and cannot be undone.</li>
-      <li><strong>Cloud Measurement Deletion Requests (Registered &amp; Guest Users)</strong>: Signing out or closing an account does not automatically erase historical cloud measurement records. Both registered users and guests may submit a data deletion request through <strong>My &rarr; Feedback</strong> inside the app or by emailing <a href="mailto:service@urion.com">service@urion.com</a> (please see our <a href="./account-deletion.html">Account &amp; Data Deletion Guide</a> for required identity verification details and processing timelines). Never send passwords, verification codes, or raw medical readings by email.</li>
+      <li><strong>In-App Account Deletion (Registered Users)</strong>: Go to <strong>My &rarr; Settings &rarr; Delete Account</strong>. Account deletion is permanent and cannot be undone: it immediately unlinks all bound devices, removes Care friend links, revokes third-party sign-in links (Google / Apple, and automatically initiates Sign in with Apple authorization revocation), and permanently deletes your account profile, avatars, members, feedback, and all associated cloud health measurement records (blood pressure, sleep, heart rate, blood oxygen, exercise, and weight). For Apple-linked accounts, only the encrypted revocation task is temporarily retained until Apple confirms revocation, after which the token is cleared.</li>
+      <li><strong>Guest Mode Sign-Out</strong>: Guest users can tap <strong>Logout</strong> on the <strong>My</strong> tab to immediately unlink all bound devices and permanently delete the guest account and all its cloud measurement records (not retained; cannot be recovered). Inactive guest sessions without activity for over 180 days are also automatically purged.</li>
+      <li><strong>Unable to Sign In or App Uninstalled (Email Request)</strong>: If you cannot sign in or have already uninstalled the app, you may email <a href="mailto:service@urion.com">service@urion.com</a> to request account deletion and removal of your personal information and cloud measurement records (see our <a href="./account-deletion.html">Account &amp; Data Deletion Guide</a>). We will verify your identity and complete processing within <strong>15 business days</strong>. Never send passwords, verification codes, or raw medical readings by email.</li>
     </ul>
 
     <h3>3.5 Data Security &amp; Retention</h3>
@@ -183,7 +184,7 @@
       <li>ii. <strong>第三方登录（Google / Apple）</strong>：当您选择使用 Google 登录或 Apple 登录时，我们仅获取身份提供商返回的最小必要身份信息（如唯一身份标识、邮箱与基础名称）用于登录鉴权与账号绑定，绝不访问您的邮件、云盘、日历或通讯录。当关联 Apple 登录的账号注销时，我们会按要求向 Apple 发起授权撤销。</li>
       <li>iii. <strong>健康测量与设备信息</strong>：在您绑定蓝牙血压计、智能手表或手动记录时，我们会存储设备绑定关系及血压、脉搏、心率、血氧、睡眠、体重、运动等记录，用于跨设备同步、趋势展示、本人导出及经您主动同意的亲友关爱查看。</li>
       <li>iv. <strong>Apple 健康（HealthKit，仅 iOS 可选）</strong>：仅在您明确授权系统权限后，用于同步个人健康记录，绝不用于广告、营销或向数据经纪商出售。</li>
-      <li>v. <strong>游客模式</strong>：使用游客模式时，我们会创建云端游客账号，保存设备绑定关系并上传测量记录以供同步查看。退出游客模式会停用该账号并解绑设备；卸载应用或清除应用数据也可能导致您无法再访问原记录。</li>
+      <li>v. <strong>游客模式</strong>：使用游客模式时，我们会创建云端游客账号，保存设备绑定关系并上传测量记录以供同步查看。退出游客模式会立即解绑所有设备，并永久删除该游客账号及其个人资料和全部云端测量记录，不予保留且无法找回。卸载应用或清除应用数据也可能导致您无法再访问原游客会话。</li>
       <li>vi. <strong>安全与运维日志</strong>：为保障服务稳定与防滥用，我们会记录脱敏路由与状态码等最小必要日志。</li>
     </ul>
 
@@ -196,8 +197,9 @@
 
     <h3>4. 用户信息的管理、账号注销与数据删除</h3>
     <ul>
-      <li>i. <strong>注册用户应用内注销</strong>：可在应用内<strong>「我的 &rarr; 设置 &rarr; 注销账号」</strong>中直接提交注销。注销为永久操作，会立即停用账号、解绑全部设备并解除第三方登录关联（含触发 Apple 授权撤销）。</li>
-      <li>ii. <strong>云端测量记录删除申请（注册用户与游客均适用）</strong>：退出游客或注销账号不会自动清除历史云端测量记录。如需删除指定云端数据，可在操作前通过应用内<strong>「我的 &rarr; 意见反馈」</strong>或发送邮件至 <a href="mailto:service@urion.com">service@urion.com</a> 提交申请（详见 <a href="./account-deletion.html#zh">账号注销与数据删除说明</a>）。我们会在核实身份后及时处理；请勿在邮件中发送密码、验证码或具体测量数值。</li>
+      <li>i. <strong>注册用户应用内注销</strong>：可在应用内<strong>「我的 &rarr; 设置 &rarr; 注销账号」</strong>中直接提交注销。注销为永久操作且无法恢复，系统会立即解绑全部设备、解除亲友关爱共享与第三方登录关联（Google / Apple，并自动发起 Apple 授权撤销），同时永久删除您的账号、个人资料、头像、成员、意见反馈及全部云端健康测量记录（血压、睡眠、心率、血氧、运动、体重等）。如账号曾关联 Apple 登录，仅临时保留用于向 Apple 完成授权撤销的加密任务记录，撤销完成后清除令牌。</li>
+      <li>ii. <strong>游客模式退出</strong>：在应用内<strong>「我的」</strong>页面点击<strong>「退出登录」</strong>，系统会立即解绑全部设备，并永久删除该游客账号及其个人资料和全部云端测量记录，不予保留且无法找回。长期失联（超过 180 天无活跃且无有效会话）的游客账号及相关数据也会被系统自动清除。</li>
+      <li>iii. <strong>无法登录或已卸载应用（邮件申请）</strong>：如您无法登录或已卸载应用，可以发送邮件至 <a href="mailto:service@urion.com">service@urion.com</a>，申请注销账号及删除相关个人信息和云端测量记录（详见 <a href="./account-deletion.html#zh">账号注销与数据删除说明</a>）。我们将在核实身份后 <strong>15 个工作日内</strong>完成处理。请勿在邮件中发送密码、验证码或具体测量数值。</li>
     </ul>
 
     <h3>5. 信息安全与存储期限</h3>
